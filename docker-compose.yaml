@@ -13,6 +13,8 @@ services:
       - "/tmp/.cache:noexec,nosuid,size=1g"
   firecrawl:
     image: ghcr.io/firecrawl/firecrawl
+    ports:
+      - "20124:${INTERNAL_PORT:-3002}"
     ulimits:
       nofile:
         soft: 65535
